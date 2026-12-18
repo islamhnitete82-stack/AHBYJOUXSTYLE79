@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ah Bijoux Style | مجوهرات البلاكيور الراقية</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display for Brand, Cairo for Arabic UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#fbf5db',
+                            200: '#f3e5ab',
+                            300: '#e6c96e',
+                            400: '#d4af37',
+                            500: '#b8941f',
+                            600: '#917213',
+                        },
+                        obsidian: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1f1f1f',
+                            600: '#2d2d2d',
+                        }
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        brand: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0a0a0a;
+            color: #f9f9f9;
+            scroll-behavior: smooth;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b8941f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #e6c96e 0%, #d4af37 50%, #b8941f 100%);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.08);
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d2d2d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-400 selection:text-obsidian-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-b border-gold-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-900 shadow-lg shadow-gold-400/20">
+                        <i data-lucide="gem" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-brand text-xl sm:text-2xl font-bold gold-gradient-text tracking-wide leading-none" dir="ltr">Ah Bijoux Style</span>
+                        <span class="text-[10px] text-gold-200/70 tracking-widest mt-0.5">PLAQUÉ OR • LUXURY</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation / Categories -->
+                <nav class="hidden md:flex items-center gap-2 bg-obsidian-800/80 p-1.5 rounded-full border border-white/10">
+                    <button onclick="filterCategory('الكل')" data-cat="الكل" class="cat-btn active px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-gold-400 text-obsidian-900">الكل</button>
+                    <button onclick="filterCategory('حوالق')" data-cat="حوالق" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-gold-300">حوالق</button>
+                    <button onclick="filterCategory('خواتم')" data-cat="خواتم" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-gold-300">خواتم</button>
+                    <button onclick="filterCategory('إكسسوارات')" data-cat="إكسسوارات" class="cat-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-gold-300">إكسسوارات</button>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <!-- Admin Button -->
+                    <button onclick="openAdminAuth()" title="إدارة المتجر (Ctrl+Shift+A)" class="flex items-center gap-2 px-3 py-2 rounded-full border border-gold-400/30 bg-obsidian-800 hover:border-gold-400 text-gold-200 text-xs sm:text-sm transition-all">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">إدارة المتجر</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-full gold-gradient-bg text-obsidian-900 hover:opacity-90 transition-all shadow-lg shadow-gold-400/20">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-white text-obsidian-900 text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md border border-obsidian-900">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Categories Bar -->
+            <div class="flex md:hidden items-center gap-2 pb-3 overflow-x-auto no-scrollbar">
+                <button onclick="filterCategory('الكل')" data-cat="الكل" class="cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-gold-400 text-obsidian-900">الكل</button>
+                <button onclick="filterCategory('حوالق')" data-cat="حوالق" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-obsidian-800 text-gray-300 border border-white/10">حوالق</button>
+                <button onclick="filterCategory('خواتم')" data-cat="خواتم" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-obsidian-800 text-gray-300 border border-white/10">خواتم</button>
+                <button onclick="filterCategory('إكسسوارات')" data-cat="إكسسوارات" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-obsidian-800 text-gray-300 border border-white/10">إكسسوارات</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-obsidian-900 border-b border-gold-400/15 hero-pattern">
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-gold-400/5 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-200 text-xs sm:text-sm font-medium mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+                <span>تشكيلة 2026 الحصرية • جودة البلاكيور الممتازة</span>
+            </div>
+            
+            <h1 class="font-brand text-4xl sm:text-6xl lg:text-7xl font-bold gold-gradient-text mb-4 tracking-wide" dir="ltr">
+                Ah Bijoux Style
+            </h1>
+            
+            <p class="text-xl sm:text-2xl text-white font-semibold mb-3">
+                مجوهرات البلاكيور الراقية لإطلالة ذهبية متألقة
+            </p>
+            
+            <p class="max-w-2xl mx-auto text-gray-400 text-sm sm:text-base mb-10 leading-relaxed">
+                اكتشفي تشكيلتنا المختارة بعناية من الحوالق، الخواتم والإكسسوارات المطلية بالذهب بجودة عالية ومقاومة لتغير اللون، لتزيدي إطلالتك فخامة وأناقة كل يوم.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#catalog" class="w-full sm:w-auto px-8 py-3.5 rounded-full gold-gradient-bg text-obsidian-900 font-bold text-base hover:scale-105 transition-transform shadow-lg shadow-gold-400/25 flex items-center justify-center gap-2">
+                    <span>تصفحي المجموعة</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <button onclick="openWhatsAppInquiry()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-obsidian-900 font-bold text-base hover:bg-gold-100 transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-green-600"></i>
+                    <span>تواصلي معنا عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Features Strip -->
+    <section class="bg-obsidian-800 border-b border-white/5 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center text-gold-400">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-sm font-bold text-white">جودة بلاكيور مضمونة</h3>
+                        <p class="text-xs text-gray-400">لمعان يدوم طويلاً ومقاوم للماء</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center text-gold-400">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-sm font-bold text-white">توصيل سريع لجميع المدن</h3>
+                        <p class="text-xs text-gray-400">الدفع عند الاستلام بكل أمان</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center text-gold-400">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-sm font-bold text-white">تغليف هدايا فاخر</h3>
+                        <p class="text-xs text-gray-400">علب أنيقة تليق بذوقك الرفيع</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <main id="catalog" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="w-2 h-8 gold-gradient-bg rounded-full inline-block"></span>
+                    <span>تشكيلة المتجر</span>
+                </h2>
+                <p id="catalog-subtitle" class="text-gray-400 text-sm mt-2">عرض جميع المنتجات المتوفرة حالياً</p>
+            </div>
+            <div class="text-xs text-gold-200/80 bg-obsidian-800 px-4 py-2 rounded-full border border-gold-400/20 self-start sm:self-auto">
+                عدد المنتجات: <span id="products-count" class="font-bold text-gold-400">0</span>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="py-20 text-center">
+            <div class="inline-block w-10 h-10 border-4 border-gold-400/30 border-t-gold-400 rounded-full animate-spin mb-4"></div>
+            <p class="text-gray-400 text-sm">جاري تحميل المجوهرات...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden py-20 text-center bg-obsidian-800/50 rounded-2xl border border-white/5">
+            <i data-lucide="package-open" class="w-12 h-12 text-gold-400/50 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-white">لا توجد منتجات في هذا القسم حالياً</h3>
+            <p class="text-gray-400 text-sm mt-1">يمكنك إضافة منتجات جديدة من لوحة إدارة المتجر.</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 hidden">
+            <!-- Dynamically rendered products -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-900 border-t border-gold-400/20 pt-12 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="text-center md:text-right">
+                    <span class="font-brand text-2xl font-bold gold-gradient-text" dir="ltr">Ah Bijoux Style</span>
+                    <p class="text-gray-400 text-sm mt-1">وجهتك الأولى لمجوهرات البلاكيور الراقية في المغرب.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="openAdminAuth()" class="text-xs text-gray-400 hover:text-gold-400 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>إدارة المتجر</span>
+                    </button>
+                    <span class="text-white/20">|</span>
+                    <button onclick="openWhatsAppInquiry()" class="text-xs text-gray-400 hover:text-green-400 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>خدمة الزبناء</span>
+                    </button>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 pt-6">
+                © 2026 <span class="font-brand text-gold-300" dir="ltr">Ah Bijoux Style</span>. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity" onclick="toggleCart()"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-obsidian-800 border-r border-gold-400/20 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between bg-obsidian-900">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-400"></i>
+                <h2 class="text-lg font-bold text-white">سلة المشتريات</h2>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-5 space-y-4">
+            <!-- Cart items rendered here -->
+        </div>
+
+        <div class="p-5 border-t border-white/10 bg-obsidian-900 space-y-4">
+            <div class="flex items-center justify-between text-base">
+                <span class="text-gray-300">المجموع الإجمالي:</span>
+                <span id="cart-total" class="text-xl font-bold gold-gradient-text">0 د.م.</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-green-900/30">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Admin PIN Authentication Modal -->
+    <div id="admin-auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-obsidian-800 border border-gold-400/30 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+            <button onclick="closeAdminAuth()" class="absolute top-4 left-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-gold-400/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">دخول إدارة المتجر</h3>
+                <p class="text-xs text-gray-400 mt-1">أدخلي الرمز السري للوصول إلى لوحة التحكم</p>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <input type="password" id="admin-pin-input" placeholder="أدخلي الرمز السري" required
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-center text-lg tracking-widest">
+                <p id="pin-error" class="text-red-400 text-xs text-center hidden">الرمز السري غير صحيح، حاولي مرة أخرى.</p>
+                <button type="submit" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-900 font-bold hover:opacity-95 transition-opacity">
+                    دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="admin-panel-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-2 sm:p-6">
+        <div class="bg-obsidian-800 border border-gold-400/30 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-5 bg-obsidian-900 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full gold-gradient-bg flex items-center justify-center text-obsidian-900">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">لوحة إدارة متجر Ah Bijoux Style</h3>
+                        <p class="text-[11px] text-gold-300/80">أي تعديل هنا يُحفظ مباشرة أونلاين ويظهر لجميع الزبائن</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminPanel()" class="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-white/10 bg-obsidian-900/50 px-4 gap-4 overflow-x-auto">
+                <button onclick="switchAdminTab('products')" id="tab-products" class="py-3 text-sm font-bold border-b-2 border-gold-400 text-gold-400 whitespace-nowrap">إدارة المنتجات</button>
+                <button onclick="switchAdminTab('add')" id="tab-add" class="py-3 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">إضافة منتج جديد</button>
+                <button onclick="switchAdminTab('settings')" id="tab-settings" class="py-3 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">إعدادات المتجر</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="flex-grow overflow-y-auto p-4 sm:p-6">
+                
+                <!-- 1. Products List Tab -->
+                <div id="admin-tab-products" class="space-y-4">
+                    <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- 2. Add / Edit Product Tab -->
+                <div id="admin-tab-add" class="hidden max-w-xl mx-auto">
+                    <h4 id="product-form-title" class="text-lg font-bold text-white mb-4">إضافة منتج جديد</h4>
+                    <form id="product-form" onsubmit="saveProduct(event)" class="space-y-4">
+                        <input type="hidden" id="edit-product-id">
+                        
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">اسم المنتج *</label>
+                            <input type="text" id="prod-name" required placeholder="مثال: حوالق ذهبية دائرية"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1.5">الفئة *</label>
+                                <select id="prod-category" required
+                                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                                    <option value="حوالق">حوالق</option>
+                                    <option value="خواتم">خواتم</option>
+                                    <option value="إكسسوارات">إكسسوارات</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1.5">الثمن (د.م.) *</label>
+                                <input type="number" id="prod-price" required min="1" placeholder="150"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">رابط الصورة (URL) أو اتركيها فارغة لصورة افتراضية</label>
+                            <input type="url" id="prod-image" placeholder="https://example.com/image.jpg" dir="ltr"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">وصف قصير للمنتج</label>
+                            <textarea id="prod-desc" rows="2" placeholder="مجوهرات مطلية بالذهب عالي الجودة..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm"></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button type="submit" id="save-prod-btn" class="flex-grow py-3 rounded-xl gold-gradient-bg text-obsidian-900 font-bold text-sm hover:opacity-95 transition-opacity">
+                                حفظ المنتج في المتجر
+                            </button>
+                            <button type="button" onclick="resetProductForm()" class="px-5 py-3 rounded-xl bg-obsidian-700 text-gray-300 text-sm hover:bg-obsidian-600 transition-colors">
+                                إلغاء
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3. Settings Tab -->
+                <div id="admin-tab-settings" class="hidden max-w-md mx-auto">
+                    <h4 class="text-lg font-bold text-white mb-4">إعدادات المتجر</h4>
+                    <form onsubmit="saveSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">رقم الواتساب لاستقبال الطلبات (مع رمز الدولة)</label>
+                            <input type="text" id="setting-whatsapp" required placeholder="212600000000" dir="ltr"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                            <p class="text-[11px] text-gray-500 mt-1">مثال للمغرب: 212612345678 (بدون علامة + أو مسافات)</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">الرمز السري الجديد للوحة التحكم</label>
+                            <input type="text" id="setting-pin" required minlength="4" placeholder="••••••••" dir="ltr"
+                                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/15 focus:border-gold-400 focus:outline-none text-white text-sm">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl gold-gradient-bg text-obsidian-900 font-bold text-sm hover:opacity-95 transition-opacity">
+                            حفظ الإعدادات
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal (No browser confirm()) -->
+    <div id="delete-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-obsidian-800 border border-red-500/30 rounded-2xl max-w-xs w-full p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-500/15 text-red-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-2">حذف المنتج؟</h4>
+            <p class="text-xs text-gray-400 mb-5">هل أنت متأكدة من حذف هذا المنتج نهائياً من المتجر؟</p>
+            <div class="flex gap-3">
+                <button onclick="confirmDeleteProduct()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">نعم، احذف</button>
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-gray-300 font-bold text-sm">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment globals
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ah-bijoux-style';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        // Default sample products
+        const DEFAULT_PRODUCTS = [
+            {
+                name: "حوالق دائرية كلاسيكية (بلاكيور)",
+                category: "حوالق",
+                price: 120,
+                description: "حوالق أنيقة مطلية بالذهب عيار 18، خفيفة ومناسبة للإطلالات اليومية.",
+                image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "خاتم فخم مرصع بالزركون",
+                category: "خواتم",
+                price: 160,
+                description: "خاتم راقي بتصميم عصري مرصع بأحجار الزركون اللامعة.",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "سلسلة ناعمة مع قلادة ذهبية",
+                category: "إكسسوارات",
+                price: 180,
+                description: "سلسلة رقيقة تبرز أنوثتك، مقاومة لتغير اللون وتأتي في علبة فاخرة.",
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "حوالق متدلية بتصميم ملكي",
+                category: "حوالق",
+                price: 150,
+                description: "حوالق مثالية للمناسبات والأعراس، تضيف لمسة ذهبية ساحرة.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "طقم خواتم ذهبية (3 قطع)",
+                category: "خواتم",
+                price: 190,
+                description: "مجموعة متناسقة من 3 خواتم بلاكيور يمكن ارتداؤها معاً أو منفردة.",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "سوار (براسلي) كلو بتصميم عصري",
+                category: "إكسسوارات",
+                price: 220,
+                description: "سوار فخم مستوحى من أشهر الماركات العالمية بجودة بلاكيور ممتازة.",
+                image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // App State
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let products = [];
+        let cart = [];
+        let currentCategory = 'الكل';
+        let storeSettings = {
+            whatsapp: '212600000000',
+            pin: 'AH2026'
+        };
+        let productIdToDelete = null;
+
+        // Initialize Firebase & Auth
+        async function initApp() {
+            if (!firebaseConfig) {
+                console.warn("Firebase config not found, using in-memory fallback.");
+                products = DEFAULT_PRODUCTS.map((p, i) => ({ id: 'local-' + i, ...p }));
+                finishLoading();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Authenticate first (RULE 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+
+                if (currentUser) {
+                    subscribeToProducts();
+                    subscribeToSettings();
+                }
+            } catch (error) {
+                console.error("Firebase init error:", error);
+                products = DEFAULT_PRODUCTS.map((p, i) => ({ id: 'local-' + i, ...p }));
+                finishLoading();
+            }
+        }
+
+        function subscribeToProducts() {
+            const productsRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+            onSnapshot(productsRef, async (snapshot) => {
+                if (snapshot.empty) {
+                    // Seed default products once if store is brand new
+                    for (const prod of DEFAULT_PRODUCTS) {
+                        await addDoc(productsRef, { ...prod, createdAt: Date.now() });
+                    }
+                    return;
+                }
+                products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                // Sort in JS memory (RULE 2)
+                products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                finishLoading();
+                renderAdminProducts();
+            }, (error) => {
+                console.error("Error fetching products:", error);
+                showToast("حدث خطأ أثناء تحميل المنتجات", "error");
+            });
+        }
+
+        function subscribeToSettings() {
+            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store');
+            onSnapshot(settingsDoc, (snap) => {
+                if (snap.exists()) {
+                    storeSettings = { ...storeSettings, ...snap.data() };
+                }
+            }, (error) => {
+                console.error("Error fetching settings:", error);
+            });
+        }
+
+        function finishLoading() {
+            document.getElementById('loading-state').classList.add('hidden');
+            renderProducts();
+            lucide.createIcons();
+        }
+
+        // Render Products Grid
+        window.renderProducts = function() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('products-count');
+            const subtitleEl = document.getElementById('catalog-subtitle');
+
+            const filtered = currentCategory === 'الكل' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            countEl.textContent = filtered.length;
+            subtitleEl.textContent = currentCategory === 'الكل' 
+                ? 'عرض جميع المنتجات المتوفرة حالياً' 
+                : `عرض قسم: ${currentCategory}`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = filtered.map(prod => `
+                <article class="group bg-obsidian-800 rounded-2xl overflow-hidden gold-border-glow transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-square overflow-hidden bg-obsidian-900">
+                        <img src="${prod.image || 'https://placehold.co/600x600/141414/d4af37?text=Ah+Bijoux'}" 
+                             alt="${prod.name}"
+                             onerror="this.src='https://placehold.co/600x600/141414/d4af37?text=Ah+Bijoux'"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian-900/85 backdrop-blur-sm border border-gold-400/40 text-gold-200 text-xs font-semibold">
+                            ${prod.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-gold-300 transition-colors">${prod.name}</h3>
+                        <p class="text-xs text-gray-400 mb-4 line-clamp-2 flex-grow">${prod.description || 'مجوهرات بلاكيور عالية الجودة بتصميم أنيق.'}</p>
+                        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                            <span class="text-xl font-extrabold gold-gradient-text">${prod.price} د.م.</span>
+                            <button onclick="addToCart('${prod.id}')" class="px-4 py-2 rounded-xl gold-gradient-bg text-obsidian-900 font-bold text-xs sm:text-sm hover:scale-105 transition-transform flex items-center gap-1.5 shadow-md shadow-gold-400/20">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>أضيفي للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        };
+
+        // Category Filter
+        window.filterCategory = function(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = btn.className.replace(/bg-obsidian-800|text-gray-300|hover:text-gold-300|border|border-white\/10/g, '');
+                    btn.classList.add('bg-gold-400', 'text-obsidian-900');
+                } else {
+                    btn.classList.remove('bg-gold-400', 'text-obsidian-900');
+                    btn.classList.add('text-gray-300', 'hover:text-gold-300');
+                }
+            });
+            renderProducts();
+        };
+
+        // Cart Functions
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        };
+
+        window.updateCartQty = function(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        };
+
+        window.removeFromCart = function(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-total').textContent = `${totalPrice} د.م.`;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-30"></i>
+                        <p class="text-sm">سلتك فارغة حالياً</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 bg-obsidian-900 p-3 rounded-xl border border-white/10">
+                        <img src="${item.image || 'https://placehold.co/150x150/141414/d4af37?text=Ah'}" class="w-16 h-16 rounded-lg object-cover bg-obsidian-800">
+                        <div class="flex-grow min-w-0">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <p class="text-xs text-gold-400 font-bold mt-0.5">${item.price} د.م.</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center gap-2 bg-obsidian-800 rounded-lg border border-white/10 px-1.5 py-0.5">
+                                    <button onclick="updateCartQty('${item.id}', -1)" class="text-gray-300 hover:text-gold-400 px-1">-</button>
+                                    <span class="text-xs font-bold text-white w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.id}', 1)" class="text-gray-300 hover:text-gold-400 px-1">+</button>
+                                </div>
+                                <button onclick="removeFromCart('${item.id}')" class="text-red-400 hover:text-red-300 p-1">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        window.toggleCart = function() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                updateCartUI();
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        };
+
+        // WhatsApp Integration
+        window.checkoutWhatsApp = function() {
+            if (cart.length === 0) {
+                showToast("السلة فارغة! أضيفي منتجات أولاً.", "error");
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.qty), 0);
+            let message = "مرحباً متجر Ah Bijoux Style، أرغب في طلب المنتجات التالية:\n\n";
+            cart.forEach((item, idx) => {
+                message += `${idx + 1}. ${item.name} (الكمية: ${item.qty}) - ${item.price * item.qty} د.م.\n`;
+            });
+            message += `\n*المجموع الإجمالي: ${total} د.م.*`;
+
+            const phone = (storeSettings.whatsapp || '212600000000').replace(/\D/g, '');
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        };
+
+        window.openWhatsAppInquiry = function() {
+            const phone = (storeSettings.whatsapp || '212600000000').replace(/\D/g, '');
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent("مرحباً Ah Bijoux Style، لدي استفسار حول مجوهرات البلاكيور.")}`;
+            window.open(url, '_blank');
+        };
+
+        // Admin Shortcut (Ctrl+Shift+A)
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'ش')) {
+                e.preventDefault();
+                openAdminAuth();
+            }
+        });
+
+        // Admin Authentication
+        window.openAdminAuth = function() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+            const modal = document.getElementById('admin-auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        };
+
+        window.closeAdminAuth = function() {
+            const modal = document.getElementById('admin-auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.verifyAdminPin = function(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value;
+            if (entered === String(storeSettings.pin)) {
+                closeAdminAuth();
+                openAdminPanel();
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        };
+
+        // Admin Panel Logic
+        window.openAdminPanel = function() {
+            const modal = document.getElementById('admin-panel-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('setting-whatsapp').value = storeSettings.whatsapp || '';
+            document.getElementById('setting-pin').value = storeSettings.pin || 'AH2026';
+            renderAdminProducts();
+            switchAdminTab('products');
+            lucide.createIcons();
+        };
+
+        window.closeAdminPanel = function() {
+            const modal = document.getElementById('admin-panel-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetProductForm();
+        };
+
+        window.switchAdminTab = function(tab) {
+            ['products', 'add', 'settings'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('border-gold-400', 'text-gold-400');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+            document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            activeBtn.classList.add('border-gold-400', 'text-gold-400');
+            activeBtn.classList.remove('border-transparent', 'text-gray-400');
+        };
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            if (!list) return;
+
+            if (products.length === 0) {
+                list.innerHTML = `<p class="text-gray-400 text-sm col-span-full text-center py-8">لا توجد منتجات مضافة بعد.</p>`;
+                return;
+            }
+
+            list.innerHTML = products.map(prod => `
+                <div class="flex items-center gap-3 bg-obsidian-900 p-3 rounded-xl border border-white/10">
+                    <img src="${prod.image || 'https://placehold.co/150x150/141414/d4af37?text=Ah'}" class="w-16 h-16 rounded-lg object-cover bg-obsidian-800 shrink-0">
+                    <div class="flex-grow min-w-0">
+                        <h5 class="text-sm font-bold text-white truncate">${prod.name}</h5>
+                        <p class="text-xs text-gray-400">${prod.category} • <span class="text-gold-400 font-bold">${prod.price} د.م.</span></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="editProduct('${prod.id}')" class="p-2 rounded-lg bg-gold-400/15 text-gold-300 hover:bg-gold-400/30" title="تعديل">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="askDeleteProduct('${prod.id}')" class="p-2 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/30" title="حذف">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.saveProduct = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-product-id').value;
+            const data = {
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-category').value,
+                price: Number(document.getElementById('prod-price').value),
+                image: document.getElementById('prod-image').value.trim() || 'https://placehold.co/600x600/141414/d4af37?text=Ah+Bijoux',
+                description: document.getElementById('prod-desc').value.trim(),
+                updatedAt: Date.now()
+            };
+
+            try {
+                if (db && currentUser) {
+                    if (id) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', id);
+                        await updateDoc(docRef, data);
+                        showToast("تم تحديث المنتج بنجاح!");
+                    } else {
+                        const productsRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+                        await addDoc(productsRef, { ...data, createdAt: Date.now() });
+                        showToast("تمت إضافة المنتج الجديد للمتجر!");
+                    }
+                } else {
+                    if (id) {
+                        const idx = products.findIndex(p => p.id === id);
+                        if (idx > -1) products[idx] = { ...products[idx], ...data };
+                    } else {
+                        products.unshift({ id: 'local-' + Date.now(), ...data, createdAt: Date.now() });
+                    }
+                    renderProducts();
+                    renderAdminProducts();
+                    showToast("تم حفظ المنتج!");
+                }
+                resetProductForm();
+                switchAdminTab('products');
+            } catch (err) {
+                console.error("Error saving product:", err);
+                showToast("حدث خطأ أثناء حفظ المنتج", "error");
+            }
+        };
+
+        window.editProduct = function(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            document.getElementById('edit-product-id').value = prod.id;
+            document.getElementById('prod-name').value = prod.name;
+            document.getElementById('prod-category').value = prod.category;
+            document.getElementById('prod-price').value = prod.price;
+            document.getElementById('prod-image').value = prod.image || '';
+            document.getElementById('prod-desc').value = prod.description || '';
+            document.getElementById('product-form-title').textContent = 'تعديل المنتج';
+            document.getElementById('save-prod-btn').textContent = 'تحديث المنتج';
+            switchAdminTab('add');
+        };
+
+        window.resetProductForm = function() {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            document.getElementById('product-form-title').textContent = 'إضافة منتج جديد';
+            document.getElementById('save-prod-btn').textContent = 'حفظ المنتج في المتجر';
+        };
+
+        window.askDeleteProduct = function(id) {
+            productIdToDelete = id;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeDeleteModal = function() {
+            productIdToDelete = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.confirmDeleteProduct = async function() {
+            if (!productIdToDelete) return;
+            try {
+                if (db && currentUser) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', productIdToDelete);
+                    await deleteDoc(docRef);
+                } else {
+                    products = products.filter(p => p.id !== productIdToDelete);
+                    renderProducts();
+                    renderAdminProducts();
+                }
+                showToast("تم حذف المنتج بنجاح");
+            } catch (err) {
+                console.error("Error deleting product:", err);
+                showToast("حدث خطأ أثناء الحذف", "error");
+            }
+            closeDeleteModal();
+        };
+
+        window.saveSettings = async function(e) {
+            e.preventDefault();
+            const whatsapp = document.getElementById('setting-whatsapp').value.trim();
+            const pin = document.getElementById('setting-pin').value.trim();
+            const newSettings = { whatsapp, pin };
+
+            try {
+                if (db && currentUser) {
+                    const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store');
+                    await setDoc(settingsDoc, newSettings);
+                }
+                storeSettings = newSettings;
+                showToast("تم حفظ إعدادات المتجر بنجاح!");
+            } catch (err) {
+                console.error("Error saving settings:", err);
+                showToast("حدث خطأ أثناء حفظ الإعدادات", "error");
+            }
+        };
+
+        // Toast Notification
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-sm font-bold flex items-center gap-2 border transition-all duration-300 ${
+                type === 'error' 
+                    ? 'bg-red-900/95 border-red-500/50 text-white' 
+                    : 'bg-obsidian-800/95 border-gold-400/50 text-gold-200'
+            }`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        // Start app
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
